@@ -13,10 +13,15 @@
     }
   }
   function _save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+    }
+  catch (e) {
+    //Ignore store erros,
   }
-  _load();
+    _load();
 
+    
   // Expected by tests (see tests.js): addContact({name,email,phone}) -> {ok:boolean, error?:string}
   function addContact(obj) {
     // BUGS: no validation, no duplicate check, no normalization, no phone rules
